@@ -1,0 +1,16 @@
+{
+  "name": "Box Mental VR",
+  "short_name": "Box Mental",
+  "description": "Cálculo mental en realidad virtual: golpea el saco con la respuesta correcta.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#120f0d",
+  "theme_color": "#c62828",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
