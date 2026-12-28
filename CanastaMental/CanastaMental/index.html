@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canasta Mental VR</title>
+<meta name="theme-color" content="#ef6c00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#0d1226;color:#f7f3ee;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #landing{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(40,30,62,.45),rgba(8,10,24,.82));overflow:auto}
+  .card{background:rgba(18,20,36,.94);border:2px solid #ff9800;border-radius:22px;padding:28px 32px;max-width:560px;width:calc(100% - 40px);margin:20px 0;text-align:center;box-shadow:0 0 40px rgba(255,152,0,.15)}
+  .logo{width:96px;height:96px;border-radius:22px}
+  h1{margin:10px 0 4px;font-size:34px;letter-spacing:2px}
+  .sub{color:#d5d3dc;margin:0 0 18px;font-size:17px;line-height:1.45}
+  button{font-size:20px;padding:16px 18px;border-radius:14px;border:0;cursor:pointer;width:100%;margin-top:12px;font-weight:600}
+  .primary{background:#ef6c00;color:#fff}
+  .secondary{background:#292c44;color:#f3f1ee;border:1px solid #4a4e6e}
+  .small{font-size:14px;padding:10px 12px;font-weight:500}
+  .who{margin-top:16px;color:#e4e1e6;font-size:15px}
+  .who a{color:#ffd54f;margin-left:6px}
+  .msg{color:#ffd54f;font-size:14px;margin-top:10px;min-height:18px}
+  .store{color:#a09fb0;font-size:13px;margin-top:6px}
+  #last{display:none;background:#23263d;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:15px}
+  #hud{position:fixed;top:10px;left:10px;right:10px;display:none;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+  #hud span{background:rgba(0,0,0,.6);padding:8px 12px;border-radius:10px;font-size:14px}
+  #hud button{width:auto;font-size:14px;padding:8px 12px;margin:0;pointer-events:auto}
+  #bar{display:none;position:fixed;left:50%;bottom:9%;transform:translateX(-50%);width:min(420px,80vw);height:26px;border-radius:14px;background:rgba(20,22,34,.9);border:2px solid #fff;overflow:hidden;pointer-events:none}
+  #zone{position:absolute;left:60%;width:28%;top:0;bottom:0;background:#43a047}
+  #fill{position:absolute;top:0;bottom:0;width:6px;background:#ffeb3b}
+  canvas{touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud"><span id="hudTxt"></span><button class="secondary" id="btnQuit">Salir</button></div>
+
+<div id="bar"><div id="zone"></div><div id="fill"></div></div>
+
+<div id="landing">
+  <div class="card">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <h1>CANASTA MENTAL</h1>
+    <p class="sub">Un árbol con 8 canastas y cada una vale distinto.<br>Encesta, revisa tu registro y calcula cuántos puntos hiciste.</p>
+    <button class="primary" id="btnVR">Entrar a realidad virtual</button>
+    <button class="secondary" id="btnFlat">Probar en esta pantalla</button>
+    <div class="msg" id="msg"></div>
+    <div class="who"><span id="who"></span><a href="#" id="changeId">cambiar</a></div>
+    <div id="last"><span id="lastTxt"></span></div>
+    <button class="secondary small" id="btnCSV">Descargar resultados guardados (CSV)</button>
+    <div class="store" id="store"></div>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
