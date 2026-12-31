@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Juegos de realidad virtual</title>
+<style>
+body{margin:0;min-height:100vh;background:#11131f;color:#f4f1ec;font-family:system-ui,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box}
+h1{font-size:32px;margin:0 0 28px;text-align:center}
+main{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+a{display:block;width:280px;box-sizing:border-box;background:#1e2133;border:2px solid #3b4060;border-radius:18px;padding:24px;color:inherit;text-decoration:none;text-align:center}
+a:hover,a:focus-visible{border-color:#ff9800;outline:none}
+img{width:120px;height:120px;border-radius:24px}
+h2{margin:14px 0 6px;font-size:23px}p{margin:0;color:#c9c6d2;font-size:16px;line-height:1.4}
+</style></head><body>
+<h1>Elige un juego</h1>
+<main>
+<a href="BoxMental/"><img src="BoxMental/icons/icon-192.png" alt=""><h2>Box Mental</h2><p>Golpea el saco con la respuesta correcta.</p></a>
+<a href="CanastaMental/"><img src="CanastaMental/icons/icon-192.png" alt=""><h2>Canasta Mental</h2><p>Encesta y calcula cuántos puntos hiciste.</p></a>
+<a href="DardoMental/"><img src="DardoMental/icons/icon-192.png" alt=""><h2>Dardo Mental</h2><p>Lanza tu dardo al número que sigue en la secuencia.</p></a>
+</main>
+<script>document.querySelectorAll('a').forEach(a=>{a.href=a.getAttribute('href')+location.search})</script>
+</body></html>
